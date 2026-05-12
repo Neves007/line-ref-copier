@@ -1,90 +1,96 @@
-# Obsidian Sample Plugin
+# LineRef Copier
 
-This is a sample plugin for Obsidian (https://obsidian.md).
+LineRef Copier is a local Obsidian plugin for copying a Markdown note reference as `file path + line number`.
 
-This project uses TypeScript to provide type checking and documentation.
-The repo depends on the latest plugin API (obsidian.d.ts) in TypeScript Definition format, which contains TSDoc comments describing what it does.
+Its main purpose is to help you interact with AI agents more precisely. Instead of describing "the paragraph near the middle of this note", you can copy an exact index like `Projects/Research/idea.md:25` or `Projects/Research/idea.md:25-27` and paste it into an AI conversation, task, issue, or prompt. This gives the agent a concrete location to inspect or discuss.
 
-This sample plugin demonstrates some of the basic functionality the plugin API can do.
-- Adds a ribbon icon, which shows a Notice when clicked.
-- Adds a command "Open modal (simple)" which opens a Modal.
-- Adds a plugin setting tab to the settings page.
-- Registers a global click event and output 'click' to the console.
-- Registers a global interval which logs 'setInterval' to the console.
+## Features
 
-## First time developing plugins?
+- Copy the current cursor line as an AI-friendly location index, such as `path/to/file.md:25`.
+- Copy a single selected line with the same single-line format.
+- Copy a multi-line selection as `path/to/file.md:25-27`.
+- Choose between relative vault paths and absolute local file paths.
+- Use the default shortcut or record a custom shortcut in the plugin settings.
+- Optionally show a notification after copying, including the copied reference.
 
-Quick starting guide for new plugin devs:
+## Usage
 
-- Check if [someone already developed a plugin for what you want](https://obsidian.md/plugins)! There might be an existing plugin similar enough that you can partner up with.
-- Make a copy of this repo as a template with the "Use this template" button (login to GitHub if you don't see it).
-- Clone your repo to a local development folder. For convenience, you can place this folder in your `.obsidian/plugins/your-plugin-name` folder.
-- Install NodeJS, then run `npm i` in the command line under your repo folder.
-- Run `npm run dev` to compile your plugin from `main.ts` to `main.js`.
-- Make changes to `main.ts` (or create new `.ts` files). Those changes should be automatically compiled into `main.js`.
-- Reload Obsidian to load the new version of your plugin.
-- Enable plugin in settings window.
-- For updates to the Obsidian API run `npm update` in the command line under your repo folder.
+Open a Markdown note, place the cursor on a line or select one or more lines, then run **Copy line reference** from the command palette.
 
-## Releasing new releases
+Paste the copied reference into your AI agent chat when you want the agent to locate a specific note position.
 
-- Update your `manifest.json` with your new version number, such as `1.0.1`, and the minimum Obsidian version required for your latest release.
-- Update your `versions.json` file with `"new-plugin-version": "minimum-obsidian-version"` so older versions of Obsidian can download an older version of your plugin that's compatible.
-- Create new GitHub release using your new version number as the "Tag version". Use the exact version number, don't include a prefix `v`. See here for an example: https://github.com/obsidianmd/obsidian-sample-plugin/releases
-- Upload the files `manifest.json`, `main.js`, `styles.css` as binary attachments. Note: The manifest.json file must be in two places, first the root path of your repository and also in the release.
-- Publish the release.
+You can also use the default shortcut:
 
-> You can simplify the version bump process by running `npm version patch`, `npm version minor` or `npm version major` after updating `minAppVersion` manually in `manifest.json`.
-> The command will bump version in `manifest.json` and `package.json`, and add the entry for the new version to `versions.json`
+- macOS: `Command + Option + C`
+- Windows/Linux: `Ctrl + Alt + C`
+- Obsidian hotkey notation: `Mod + Alt + C`
 
-## Adding your plugin to the community plugin list
+When **Copy notice** is enabled, Obsidian shows a notice like:
 
-- Check the [plugin guidelines](https://docs.obsidian.md/Plugins/Releasing/Plugin+guidelines).
-- Publish an initial version.
-- Make sure you have a `README.md` file in the root of your repo.
-- Make a pull request at https://github.com/obsidianmd/obsidian-releases to add your plugin.
-
-## How to use
-
-- Clone this repo.
-- Make sure your NodeJS is at least v16 (`node --version`).
-- `npm i` or `yarn` to install dependencies.
-- `npm run dev` to start compilation in watch mode.
-
-## Manually installing the plugin
-
-- Copy over `main.js`, `styles.css`, `manifest.json` to your vault `VaultFolder/.obsidian/plugins/your-plugin-id/`.
-
-## Improve code quality with eslint
-- [ESLint](https://eslint.org/) is a tool that analyzes your code to quickly find problems. You can run ESLint against your plugin to find common bugs and ways to improve your code. 
-- This project already has eslint preconfigured, you can invoke a check by running`npm run lint`
-- Together with a custom eslint [plugin](https://github.com/obsidianmd/eslint-plugin) for Obsidan specific code guidelines.
-- A GitHub action is preconfigured to automatically lint every commit on all branches.
-
-## Funding URL
-
-You can include funding URLs where people who use your plugin can financially support it.
-
-The simple way is to set the `fundingUrl` field to your link in your `manifest.json` file:
-
-```json
-{
-    "fundingUrl": "https://buymeacoffee.com"
-}
+```text
+LineRef Copier: copied Projects/Research/idea.md:25-27
 ```
 
-If you have multiple URLs, you can also do:
+## Output Format
 
-```json
-{
-    "fundingUrl": {
-        "Buy Me a Coffee": "https://buymeacoffee.com",
-        "GitHub Sponsor": "https://github.com/sponsors",
-        "Patreon": "https://www.patreon.com/"
-    }
-}
+Single line:
+
+```text
+filePath:lineNumber
 ```
 
-## API Documentation
+Example:
 
-See https://docs.obsidian.md
+```text
+Projects/Research/idea.md:25
+```
+
+Multiple lines:
+
+```text
+filePath:startLine-endLine
+```
+
+Example:
+
+```text
+Projects/Research/idea.md:25-27
+```
+
+Line numbers are 1-based, matching what people usually expect when discussing files.
+
+## Settings
+
+Open **Settings -> Community plugins -> LineRef Copier**.
+
+- **Path mode** controls whether copied references use a relative vault path or an absolute local file path.
+- **Copy notice** controls whether successful copies show a notice with the copied reference.
+- **Custom shortcut** records a plugin-level shortcut. Select **Clear** to remove it and use the default command shortcut again.
+
+If absolute paths are unavailable in the current Obsidian environment, the plugin falls back to the relative path and shows a notice.
+
+## Development
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Build the plugin:
+
+```bash
+npm run build
+```
+
+Run lint checks:
+
+```bash
+npm run lint
+```
+
+During local testing, reload the plugin in Obsidian after rebuilding so the latest `main.js` is loaded.
+
+## Privacy
+
+LineRef Copier works locally. It does not make network requests, collect analytics, upload vault content, or send file paths outside Obsidian.

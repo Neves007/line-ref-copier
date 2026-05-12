@@ -1,36 +1,32 @@
-import {App, PluginSettingTab, Setting} from "obsidian";
-import MyPlugin from "./main";
+import { normalizeStoredHotkey } from "./hotkeys";
+import type { LineRefCopierSettings, PathMode } from "./types";
 
-export interface MyPluginSettings {
-	mySetting: string;
-}
+export const DEFAULT_SETTINGS: LineRefCopierSettings = {
+	pathMode: "relative",
+	customHotkey: null,
+	showCopyNotice: true,
+};
 
-export const DEFAULT_SETTINGS: MyPluginSettings = {
-	mySetting: 'default'
-}
-
-export class SampleSettingTab extends PluginSettingTab {
-	plugin: MyPlugin;
-
-	constructor(app: App, plugin: MyPlugin) {
-		super(app, plugin);
-		this.plugin = plugin;
+export function normalizeSettings(data: unknown): LineRefCopierSettings {
+	if (!isRecord(data)) {
+		return { ...DEFAULT_SETTINGS };
 	}
 
-	display(): void {
-		const {containerEl} = this;
+	return {
+		pathMode: normalizePathMode(data.pathMode),
+		customHotkey: normalizeStoredHotkey(data.customHotkey),
+		showCopyNotice: normalizeBoolean(data.showCopyNotice, DEFAULT_SETTINGS.showCopyNotice),
+	};
+}
 
-		containerEl.empty();
+function normalizePathMode(value: unknown): PathMode {
+	return value === "absolute" ? "absolute" : "relative";
+}
 
-		new Setting(containerEl)
-			.setName('Settings #1')
-			.setDesc('It\'s a secret')
-			.addText(text => text
-				.setPlaceholder('Enter your secret')
-				.setValue(this.plugin.settings.mySetting)
-				.onChange(async (value) => {
-					this.plugin.settings.mySetting = value;
-					await this.plugin.saveSettings();
-				}));
-	}
+function normalizeBoolean(value: unknown, fallback: boolean): boolean {
+	return typeof value === "boolean" ? value : fallback;
+}
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+	return typeof value === "object" && value !== null;
 }

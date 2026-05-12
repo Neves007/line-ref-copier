@@ -1,7 +1,8 @@
 {
-	"name": "obsidian-sample-plugin",
+	"name": "line-ref-copier",
 	"version": "1.0.0",
-	"description": "This is a sample plugin for Obsidian (https://obsidian.md)",
+	"description": "Copy AI-friendly Obsidian Markdown location indexes as file path plus line number.",
+	"author": "Neves Lee",
 	"main": "main.js",
 	"type": "module",
 	"scripts": {
