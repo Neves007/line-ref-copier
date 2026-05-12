@@ -91,6 +91,24 @@ npm run lint
 
 During local testing, reload the plugin in Obsidian after rebuilding so the latest `main.js` is loaded.
 
+## Release with GitHub Actions
+
+This repository includes a release workflow at `.github/workflows/release.yml`.
+
+It runs when you push a Git tag, builds the plugin, then creates a draft GitHub Release and uploads:
+
+- `main.js`
+- `manifest.json`
+- `styles.css`
+
+Recommended release steps:
+
+1. Make sure `manifest.json` version and `versions.json` are updated (for example `1.0.1`).
+2. Commit your changes.
+3. Create a tag that exactly matches the plugin version (no `v` prefix), such as `1.0.1`.
+4. Push commit and tag to GitHub.
+5. Open GitHub Releases, review the generated draft release, then publish it.
+
 ## Privacy
 
 LineRef Copier works locally. It does not make network requests, collect analytics, upload vault content, or send file paths outside Obsidian.

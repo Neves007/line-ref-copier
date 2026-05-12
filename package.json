@@ -1,6 +1,6 @@
 {
 	"name": "line-ref-copier",
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"description": "Copy AI-friendly Obsidian Markdown location indexes as file path plus line number.",
 	"author": "Neves Lee",
 	"main": "main.js",

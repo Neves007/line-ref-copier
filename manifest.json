@@ -1,7 +1,7 @@
 {
 	"id": "hello-world",
 	"name": "LineRef Copier",
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"minAppVersion": "0.15.0",
 	"description": "Copy AI-friendly Markdown location indexes as file path plus line number.",
 	"author": "Neves Lee",
