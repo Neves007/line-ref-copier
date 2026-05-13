@@ -1,33 +1,43 @@
 # LineRef Copier
 
-LineRef Copier is a local Obsidian plugin for copying a Markdown note reference as `file path + line number`.
+LineRef Copier is a local Obsidian plugin for copying precise Markdown note references from the cursor line, a selected phrase on one line, or a selected range across multiple lines.
 
-Its main purpose is to help you interact with AI agents more precisely. Instead of describing "the paragraph near the middle of this note", you can copy an exact index like `Projects/Research/idea.md:25` or `Projects/Research/idea.md:25-27` and paste it into an AI conversation, task, issue, or prompt. This gives the agent a concrete location to inspect or discuss.
+Its main purpose is to help you interact with AI agents more precisely. Instead of describing "the sentence inside the long paragraph near the middle of this note", you can copy an exact index and paste it into an AI conversation, task, issue, or prompt. This gives the agent a concrete location to inspect or discuss.
+
+LineRef Copier supports three reference levels:
+
+- Cursor line: `Projects/Research/idea.md:25`
+- Single-line selection: `Projects/Research/idea.md:25:8-42`
+- Multi-line selection: `Projects/Research/idea.md:25:8-27:19`
 
 ## Features
 
 - Copy the current cursor line as an AI-friendly location index, such as `path/to/file.md:25`.
-- Copy a single selected line with the same single-line format.
-- Copy a multi-line selection as `path/to/file.md:25-27`.
+- Copy a single selected phrase with line and column positions.
+- Copy a multi-line selection with start and end line-column positions.
 - Choose between relative vault paths and absolute local file paths.
 - Run the command from the command palette or record a custom shortcut in the plugin settings.
 - Optionally show a notification after copying, including the copied reference.
 
 ## Usage
 
-Open a Markdown note, place the cursor on a line or select one or more lines, then run **Copy line reference** from the command palette.
+Open a Markdown note, then run **Copy line reference** from the command palette in one of these situations:
+
+- Place the cursor on a line to copy that line reference.
+- Select text within one line to copy the line and column range.
+- Select text across multiple lines to copy the start and end line-column range.
 
 Paste the copied reference into your AI agent chat when you want the agent to locate a specific note position.
 
 When **Copy notice** is enabled, Obsidian shows a notice like:
 
 ```text
-LineRef Copier: copied Projects/Research/idea.md:25-27
+LineRef Copier: copied Projects/Research/idea.md:25:8-27:19
 ```
 
-## Output Format
+## Output format
 
-Single line:
+Cursor line:
 
 ```text
 filePath:lineNumber
@@ -39,19 +49,31 @@ Example:
 Projects/Research/idea.md:25
 ```
 
-Multiple lines:
+Single-line selection:
 
 ```text
-filePath:startLine-endLine
+filePath:lineNumber:startColumn-endColumn
 ```
 
 Example:
 
 ```text
-Projects/Research/idea.md:25-27
+Projects/Research/idea.md:25:8-42
 ```
 
-Line numbers are 1-based, matching what people usually expect when discussing files.
+Multi-line selection:
+
+```text
+filePath:startLine:startColumn-endLine:endColumn
+```
+
+Example:
+
+```text
+Projects/Research/idea.md:25:8-27:19
+```
+
+Line and column numbers are 1-based, matching what people usually expect when discussing files. For selections, the copied range points from the first selected character to the selection end position.
 
 ## Settings
 

@@ -8,9 +8,11 @@ export interface LineRefCopierSettings {
 	showCopyNotice: boolean;
 }
 
-export interface LineRange {
+export interface TextRange {
 	startLine: number;
 	endLine: number;
+	startColumn: number | null;
+	endColumn: number | null;
 }
 
 export interface ResolvedPath {

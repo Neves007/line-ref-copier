@@ -1,16 +1,18 @@
 import type { Editor, EditorPosition } from "obsidian";
-import type { LineRange } from "./types";
+import type { TextRange } from "./types";
 
 export function buildLineReference(editor: Editor, filePath: string): string {
-	return formatLineReference(filePath, getSelectedLineRange(editor));
+	return formatTextReference(filePath, getSelectedTextRange(editor));
 }
 
-export function getSelectedLineRange(editor: Editor): LineRange {
+export function getSelectedTextRange(editor: Editor): TextRange {
 	if (!editor.somethingSelected()) {
 		const lineNumber = editor.getCursor().line + 1;
 		return {
 			startLine: lineNumber,
 			endLine: lineNumber,
+			startColumn: null,
+			endColumn: null,
 		};
 	}
 
@@ -30,12 +32,22 @@ export function getSelectedLineRange(editor: Editor): LineRange {
 	return {
 		startLine: start.line + 1,
 		endLine: endLine + 1,
+		startColumn: start.ch + 1,
+		endColumn: end.ch,
 	};
 }
 
-export function formatLineReference(filePath: string, range: LineRange): string {
+export function formatTextReference(filePath: string, range: TextRange): string {
 	if (range.startLine === range.endLine) {
+		if (range.startColumn !== null && range.endColumn !== null) {
+			return `${filePath}:${range.startLine}:${range.startColumn}-${range.endColumn}`;
+		}
+
 		return `${filePath}:${range.startLine}`;
+	}
+
+	if (range.startColumn !== null && range.endColumn !== null) {
+		return `${filePath}:${range.startLine}:${range.startColumn}-${range.endLine}:${range.endColumn}`;
 	}
 
 	return `${filePath}:${range.startLine}-${range.endLine}`;
