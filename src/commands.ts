@@ -1,6 +1,5 @@
 import { MarkdownView, Notice, type Editor, type MarkdownFileInfo, type TFile } from "obsidian";
 import { copyToClipboard } from "./clipboard";
-import { DEFAULT_COPY_LINE_REFERENCE_HOTKEY } from "./hotkeys";
 import { buildLineReference } from "./line-ref";
 import { resolveFilePath } from "./path-resolver";
 import type LineRefCopierPlugin from "./main";
@@ -11,9 +10,6 @@ export function registerCommands(plugin: LineRefCopierPlugin): void {
 	plugin.addCommand({
 		id: COPY_LINE_REFERENCE_COMMAND_ID,
 		name: "Copy line reference",
-		// The product requirement explicitly asks for Mod + Alt + C as the default shortcut.
-		// eslint-disable-next-line obsidianmd/commands/no-default-hotkeys
-		hotkeys: [DEFAULT_COPY_LINE_REFERENCE_HOTKEY],
 		editorCallback: (editor: Editor, context: MarkdownView | MarkdownFileInfo) => {
 			return copyLineReference(plugin, editor, context.file);
 		},

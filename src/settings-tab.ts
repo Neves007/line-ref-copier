@@ -1,6 +1,5 @@
 import { App, Notice, PluginSettingTab, Setting } from "obsidian";
 import {
-	DEFAULT_COPY_LINE_REFERENCE_HOTKEY,
 	formatHotkey,
 	hotkeyFromKeyboardEvent,
 	isRecordableHotkey,
@@ -59,7 +58,7 @@ export class LineRefCopierSettingTab extends PluginSettingTab {
 		const activeHotkey = this.plugin.settings.customHotkey;
 		const hotkeyLabel =
 			activeHotkey === null
-				? `Default: ${formatHotkey(DEFAULT_COPY_LINE_REFERENCE_HOTKEY)}`
+				? "No custom shortcut set"
 				: `Custom: ${formatHotkey(activeHotkey)}`;
 
 		new Setting(containerEl)
@@ -92,6 +91,7 @@ export class LineRefCopierSettingTab extends PluginSettingTab {
 	}
 
 	private registerHotkeyCapture(containerEl: HTMLElement): void {
+		const activeDoc = window.activeDocument;
 		const captureHotkey = async (event: KeyboardEvent): Promise<void> => {
 			event.preventDefault();
 			event.stopPropagation();
@@ -123,9 +123,9 @@ export class LineRefCopierSettingTab extends PluginSettingTab {
 			void captureHotkey(event);
 		};
 
-		document.addEventListener("keydown", onKeyDown, true);
+		activeDoc.addEventListener("keydown", onKeyDown, true);
 		this.stopHotkeyCapture = () => {
-			document.removeEventListener("keydown", onKeyDown, true);
+			activeDoc.removeEventListener("keydown", onKeyDown, true);
 		};
 
 		containerEl.createEl("p", {

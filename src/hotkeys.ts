@@ -8,18 +8,15 @@ interface HotkeyLike {
 	key: string;
 }
 
-export const DEFAULT_COPY_LINE_REFERENCE_HOTKEY: Hotkey = {
-	modifiers: ["Mod", "Alt"],
-	key: "c",
-};
-
 export function registerCustomHotkey(
 	plugin: Plugin,
 	getHotkey: () => Hotkey | null,
 	onTrigger: () => Promise<void> | void,
 ): void {
+	const activeDoc = window.activeDocument;
+
 	plugin.registerDomEvent(
-		document,
+		activeDoc,
 		"keydown",
 		(event) => {
 			const hotkey = getHotkey();

@@ -10,7 +10,7 @@ Its main purpose is to help you interact with AI agents more precisely. Instead 
 - Copy a single selected line with the same single-line format.
 - Copy a multi-line selection as `path/to/file.md:25-27`.
 - Choose between relative vault paths and absolute local file paths.
-- Use the default shortcut or record a custom shortcut in the plugin settings.
+- Run the command from the command palette or record a custom shortcut in the plugin settings.
 - Optionally show a notification after copying, including the copied reference.
 
 ## Usage
@@ -18,12 +18,6 @@ Its main purpose is to help you interact with AI agents more precisely. Instead 
 Open a Markdown note, place the cursor on a line or select one or more lines, then run **Copy line reference** from the command palette.
 
 Paste the copied reference into your AI agent chat when you want the agent to locate a specific note position.
-
-You can also use the default shortcut:
-
-- macOS: `Command + Option + C`
-- Windows/Linux: `Ctrl + Alt + C`
-- Obsidian hotkey notation: `Mod + Alt + C`
 
 When **Copy notice** is enabled, Obsidian shows a notice like:
 
@@ -65,7 +59,7 @@ Open **Settings -> Community plugins -> LineRef Copier**.
 
 - **Path mode** controls whether copied references use a relative vault path or an absolute local file path.
 - **Copy notice** controls whether successful copies show a notice with the copied reference.
-- **Custom shortcut** records a plugin-level shortcut. Select **Clear** to remove it and use the default command shortcut again.
+- **Custom shortcut** records a plugin-level shortcut. Select **Clear** to remove it.
 
 If absolute paths are unavailable in the current Obsidian environment, the plugin falls back to the relative path and shows a notice.
 
